@@ -1,0 +1,142 @@
+/* =========================================
+   SUNRA SOFT TECH - ABOUT PAGE
+   ========================================= */
+
+/* ABOUT HERO */
+.page-hero {
+    padding: 150px 0 90px;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    text-align: center;
+}
+
+.page-hero .page-title {
+    margin-bottom: 20px;
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.1;
+    color: var(--secondary);
+}
+
+.page-hero .page-title span {
+    color: var(--primary);
+}
+
+.page-hero .page-subtitle {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* ABOUT INTRO */
+.about-section {
+    padding: 100px 0;
+    background: var(--bg-main);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-content .section-title {
+    margin-bottom: 20px;
+    font-size: 42px;
+    color: var(--secondary);
+}
+
+.about-content .section-title span {
+    color: var(--primary);
+}
+
+.about-content p {
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* MISSION / VISION / VALUES */
+.values-section {
+    padding: 100px 0;
+    background: var(--bg-light);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: #bfdbfe;
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-md);
+    font-size: 22px;
+}
+
+.card-title {
+    margin-bottom: 10px;
+    color: var(--secondary);
+    font-size: 20px;
+}
+
+.card-text {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 100px 0 70px;
+    }
+
+    .page-hero .page-title {
+        font-size: 42px;
+    }
+
+    .about-section {
+        padding: 70px 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-content .section-title {
+        font-size: 32px;
+    }
+
+    .values-section {
+        padding: 70px 0;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+}

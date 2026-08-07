@@ -4,90 +4,653 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Apex</title>
+    <title>Contact Sunra Soft Tech | Software & IT Solutions</title>
+    <meta name="description"
+        content="Contact Sunra Soft Tech for software development, web development, mobile app development, IT consulting, and custom technology solutions.">
+    <meta name="keywords"
+        content="contact Sunra Soft Tech, software development services, web development company, IT consulting, custom software development">
+    <meta name="author" content="Sunra Soft Tech">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourdomain.com/contact.html">
 
-    <link rel="stylesheet" href="CSS/Style.css">
+    <style>
+        /* =========================================
+           GLOBAL VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --secondary: #0f172a;
+            --text-secondary: #475569;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease-in-out;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--secondary);
+            background-color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           GLOBAL UTILITIES
+           ========================================= */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 16px;
+        }
+
+        /* =========================================
+           NAVBAR
+           ========================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        /* =========================================
+           CONTACT HERO
+           ========================================= */
+        .contact-hero {
+            padding: 100px 0 60px;
+            background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            margin-bottom: 20px;
+            font-size: clamp(36px, 5vw, 56px);
+            color: var(--secondary);
+            line-height: 1.2;
+        }
+
+        .contact-hero h1 span {
+            color: var(--primary);
+        }
+
+        .contact-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+           ========================================= */
+        .contact-section {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* CONTACT INFO */
+        .contact-info {
+            padding: 35px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-info h2 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 28px;
+            line-height: 1.3;
+        }
+
+        .contact-info>p {
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: var(--radius-md);
+            font-size: 20px;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 2px;
+            color: var(--secondary);
+            font-size: 15px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+
+        /* CONTACT FORM */
+        .contact-form-card {
+            padding: 40px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form-card h2 {
+            margin-bottom: 25px;
+            color: var(--secondary);
+            font-size: 28px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--secondary);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* =========================================
+           CTA SECTION
+           ========================================= */
+        .cta-section {
+            padding: 80px 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .cta-container h2 {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .cta-container h2 span {
+            color: var(--primary);
+        }
+
+        .cta-container p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background: var(--secondary);
+            color: #ffffff;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #94a3b8;
+            font-size: 14px;
+            max-width: 300px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a,
+        .footer-links li {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 992px) {
+            .cta-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .contact-hero {
+                padding: 60px 0 40px;
+            }
+
+            .contact-section {
+                padding: 40px 0;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-form-card,
+            .contact-info {
+                padding: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="container nav-container">
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-badge"></span>
+                    <span>
+                        Sunra <strong>Soft Tech</strong>
+                    </span>
+                </a>
 
-            <a href="index.html" class="logo">
-                <span class="logo-badge"></span> Sunra Tech
-            </a>
+                <ul class="nav-links">
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li>
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li>
+                        <a href="index.html#services" class="nav-link">Services</a>
+                    </li>
+                    <li>
+                        <a href="index.html#process" class="nav-link">Process</a>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="nav-link active">Contact</a>
+                    </li>
+                </ul>
 
-            <ul class="nav-links">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-
-            <a href="#" class="btn btn-primary">Get Started</a>
-
-        </div>
-    </nav>
-
-    <section class="hero">
-
-        <div class="container">
-
-            <h1 class="hero-title">Contact <span>Sunra Tech Team</span></h1>
-
-            <p class="hero-subtitle">
-                Have questions? We'd love to hear from you.
-            </p>
-
-        </div>
-
-    </section>
-
-    <section class="features">
-
-        <div class="container">
-
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
+                <a href="contact.html" class="btn btn-primary">Let's Talk</a>
             </div>
+        </nav>
+    </header>
 
-            <div class="card" style="max-width:700px;margin:auto;">
+    <main>
+        <!-- ================= CONTACT HERO ================= -->
+        <section class="contact-hero">
+            <div class="container contact-hero-content">
+                <span class="section-label">CONTACT SUNRA SOFT TECH</span>
+                <h1 class="page-title">
+                    Let's discuss your <span>next project</span>
+                </h1>
+                <p class="page-subtitle">
+                    Tell us about your business requirements, project idea, or technology challenge.
+                    Our team would be happy to discuss it with you.
+                </p>
+            </div>
+        </section>
 
-                <form>
+        <!-- ================= CONTACT ================= -->
+        <section class="contact-section">
+            <div class="container contact-grid">
 
-                    <input type="text" placeholder="Your Name" class="form-control">
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-info">
+                    <span class="section-label">GET IN TOUCH</span>
+                    <h2 class="section-title">
+                        Let's build something <span>useful together</span>
+                    </h2>
+                    <p>
+                        Whether you need a business website, custom software, mobile application,
+                        or IT consulting, tell us what you need.
+                    </p>
 
-                    <input type="email" placeholder="Email Address" class="form-control">
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">✉</span>
+                            <div>
+                                <h3>Email</h3>
+                                <a href="mailto:info@sunrasofttech.com">info@sunrasofttech.com</a>
+                            </div>
+                        </div>
 
-                    <input type="text" placeholder="Subject" class="form-control">
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <h3>Location</h3>
+                                <p><strong>India</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                    <textarea rows="6" placeholder="Message" class="form-control"></textarea>
+                <!-- CONTACT FORM -->
+                <div class="contact-form-card">
+                    <h2>Send Us a Message</h2>
+                    <form action="#" method="post" class="contact-form">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Enter your name"
+                                autocomplete="name" required>
+                        </div>
 
-                    <button class="btn btn-primary" style="width:100%;">
-                        Send Message
-                    </button>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="Enter your email" autocomplete="email" required>
+                        </div>
 
-                </form>
+                        <div class="form-group">
+                            <label for="service" class="form-label">Service</label>
+                            <select id="service" name="service" class="form-control" required>
+                                <option value="">Select a service</option>
+                                <option value="software-development">Software Development</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="mobile-development">Mobile App Development</option>
+                                <option value="it-consulting">IT Consulting</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Project Details</label>
+                            <textarea id="message" name="message" class="form-control"
+                                placeholder="Tell us about your project..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            Send Message →
+                        </button>
+                    </form>
+                </div>
 
             </div>
+        </section>
 
-        </div>
+        <!-- ================= CTA ================= -->
+        <section class="cta-section">
+            <div class="container cta-container">
+                <div>
+                    <span class="section-label">SUNRA SOFT TECH</span>
+                    <h2>
+                        Ready to build your <span>digital solution?</span>
+                    </h2>
+                    <p>
+                        Let's turn your business requirements into a reliable technology solution.
+                    </p>
+                </div>
+                <a href="mailto:info@sunrasofttech.com" class="btn btn-primary btn-large">
+                    Email Us →
+                </a>
+            </div>
+        </section>
+    </main>
 
-    </section>
-
+    <!-- ================= FOOTER ================= -->
     <footer class="footer">
-
         <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-badge"></span>
+                        <span>
+                            Sunra <strong>Soft Tech</strong>
+                        </span>
+                    </a>
+                    <p class="footer-description">
+                        Software development and IT solutions for modern businesses.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#services">Software Development</a></li>
+                        <li><a href="index.html#services">Web Development</a></li>
+                        <li><a href="index.html#services">Mobile App Development</a></li>
+                        <li><a href="index.html#services">IT Consulting</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index.html#process">Our Process</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@sunrasofttech.com">info@sunrasofttech.com</a></li>
+                        <li>India</li>
+                    </ul>
+                </div>
+            </div>
 
             <div class="footer-bottom">
-
-                <p>&copy; 2026 Apex Inc. All Rights Reserved.</p>
-
+                <p>© 2026 Sunra Soft Tech. All rights reserved.</p>
+                <p>Software Development • Web Development • IT Solutions</p>
             </div>
-
         </div>
-
     </footer>
 
 </body>
